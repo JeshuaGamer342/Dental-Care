@@ -114,24 +114,6 @@
   background: #1565c0;
 }
 
-.btn-clinica {
-  display: block;
-  width: 100%;
-  background: #1e88e5;
-  color: white;
-  padding: 0.75rem;
-  border-radius: 8px;
-  text-decoration: none;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 1.5rem;
-  transition: background 0.3s;
-}
-
-.btn-clinica:hover {
-  background: #1565c0;
-}
-
 /* --- Placeholders de Imágenes --- */
 .image-placeholder {
   aspect-ratio: 4/3;
@@ -622,6 +604,20 @@
   line-height: 1.8;
 }
 
+.resultados-gallery-message {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: #eaf4ff;
+  color: #1f4670;
+  font-size: 0.95rem;
+}
+
+.resultados-gallery-message-error {
+  background: #fdeeee;
+  color: #912030;
+}
+
 .casos-grid {
   display: grid;
   gap: 3rem;
@@ -641,30 +637,61 @@
 }
 
 .caso-images {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 1rem;
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
   background: #e3f2fd;
   align-items: center;
 }
 
-.image-box {
+.caso-carousel-frame {
+  width: min(100%, 760px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resultado-real-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid #bdd6ee;
+  background: #f3f8fe;
+  animation: resultsImageFade 0.35s ease;
+}
+
+.caso-carousel-dots {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
 }
 
-.image-label {
-  font-weight: 600;
-  color: #666;
-  text-align: center;
+.caso-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #8bb0d3;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.arrow {
-  font-size: 2rem;
-  color: #1e88e5;
-  font-weight: 700;
+.caso-carousel-dot.is-active {
+  background: #1e88e5;
+  transform: scale(1.2);
+}
+
+@keyframes resultsImageFade {
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .caso-info {
@@ -859,111 +886,6 @@
 }
 
 /* ===================================
-   CLÍNICAS PAGE
-   =================================== */
-.clinicas-page {
-  min-height: 100vh;
-}
-
-.clinicas-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-}
-
-.clinicas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
-}
-
-.clinica-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.3s;
-}
-
-.clinica-card:hover {
-  transform: translateY(-5px);
-}
-
-.clinica-image {
-  height: 200px;
-  background: linear-gradient(135deg, #1e88e5 0%, #64b5f6 100%);
-}
-
-.clinica-info {
-  padding: 2rem;
-}
-
-.clinica-info h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
-  color: #1a2b3c;
-}
-
-.info-row {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  align-items: flex-start;
-}
-
-.info-row .icon {
-  font-size: 1.2rem;
-  flex-shrink: 0;
-}
-
-.info-row span:last-child {
-  color: #666;
-  line-height: 1.6;
-}
-
-.instalaciones-section {
-  margin-top: 4rem;
-  padding: 3rem 0;
-}
-
-.instalaciones-section h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 3rem;
-  color: #1a2b3c;
-}
-
-.instalaciones-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-}
-
-.instalacion-item {
-  text-align: center;
-  padding: 2rem;
-  background: #e3f2fd;
-  border-radius: 12px;
-}
-
-.instalacion-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.instalacion-item h3 {
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  color: #1e88e5;
-}
-
-.instalacion-item p {
-  color: #666;
-  line-height: 1.6;
-}
-
-/* ===================================
    CONTACTO PAGE
    =================================== */
 .contacto-page {
@@ -1028,7 +950,8 @@
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
   width: 100%;
   padding: 0.75rem;
   border: 2px solid #e0e0e0;
@@ -1039,7 +962,8 @@
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
   outline: none;
   border-color: #1e88e5;
 }
@@ -1048,11 +972,133 @@
   resize: vertical;
 }
 
+.form-row-2cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contacto-feedback {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #eef6ff;
+  color: #1a2b3c;
+}
+
+.contacto-feedback-error {
+  background: #fdeeee;
+  color: #8c1d1d;
+}
+
+.contacto-feedback-success {
+  background: #eaf9ed;
+  color: #1f6a32;
+}
+
+.contacto-inline-link {
+  border: none;
+  background: transparent;
+  color: #1e88e5;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.contacto-inline-link:hover {
+  color: #1565c0;
+}
+
+.contacto-help-text {
+  display: block;
+  margin-top: 0.35rem;
+  color: #4b5a6b;
+  font-size: 0.85rem;
+}
+
 /* ===================================
    TRATAMIENTO DETAIL PAGE
    =================================== */
 .tratamiento-detail-page {
   min-height: 100vh;
+}
+
+.tratamiento-detail-page .container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.og-page-header {
+  background: linear-gradient(135deg, #1e88e5 0%, #64b5f6 100%);
+  padding: 4.5rem 2rem 3.2rem;
+}
+
+.og-page-header h1 {
+  margin-bottom: 0.9rem;
+}
+
+.og-page-header p {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.og-header-tags {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.og-header-tags span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.og-intro-section {
+  background: #ffffff;
+  border: 1px solid #d8e7f7;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(18, 66, 115, 0.08);
+  padding: 2.4rem 0;
+  margin-top: -1.6rem;
+  position: relative;
+}
+
+.og-intro-section h2 {
+  text-align: center;
+  margin-bottom: 1.3rem;
+}
+
+.og-intro-section p {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #445a73;
+}
+
+.og-benefits-section .benefits-grid {
+  gap: 1.25rem;
+}
+
+.og-benefits-section .benefit-item {
+  text-align: left;
+  border: 1px solid #d8e7f7;
+  box-shadow: 0 6px 18px rgba(17, 63, 110, 0.08);
+  padding: 1.45rem;
+}
+
+.og-benefits-section .benefit-item h3 {
+  color: #12457a;
+  margin-bottom: 0.7rem;
 }
 
 .tratamiento-detail-container {
@@ -1658,12 +1704,11 @@
   }
 
   .caso-images {
-    grid-template-columns: 1fr;
+    padding: 1rem;
   }
-  
-  .arrow {
-    transform: rotate(90deg);
-    text-align: center;
+
+  .caso-carousel-frame {
+    width: 100%;
   }
 
   .testimonios-grid {
@@ -1673,6 +1718,10 @@
   .contacto-container {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .form-row-2cols {
+    grid-template-columns: 1fr;
   }
 
   /* Responsive para páginas legales */

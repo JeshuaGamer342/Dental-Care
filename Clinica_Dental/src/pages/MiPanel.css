@@ -1,0 +1,145 @@
+.mi-panel-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4fbff 0%, #ffffff 55%, #eff8ff 100%);
+}
+
+.mi-panel-header {
+  background: linear-gradient(130deg, #1f78cc 0%, #4f9fe6 100%);
+}
+
+.mi-panel-wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.mi-panel-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.mi-panel-summary article {
+  background: #ffffff;
+  border: 1px solid #d7e7fa;
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgba(15, 93, 168, 0.08);
+}
+
+.mi-panel-summary p {
+  color: #4f6885;
+}
+
+.mi-panel-summary h3 {
+  color: #0f5da8;
+  font-size: 1.75rem;
+}
+
+.mi-panel-list-section {
+  background: #ffffff;
+  border: 1px solid #d7e7fa;
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 24px rgba(15, 93, 168, 0.09);
+}
+
+.mi-panel-list-header h2 {
+  color: #123f6c;
+  margin-bottom: 0.8rem;
+}
+
+.mi-panel-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mi-cita-card {
+  background: #fafdff;
+  border: 1px solid #dce9f7;
+  border-radius: 12px;
+  padding: 0.95rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 0.8rem;
+}
+
+.mi-cita-card h3 {
+  color: #0f4e8b;
+  margin-bottom: 0.35rem;
+}
+
+.mi-cita-card p {
+  color: #4f6885;
+  margin: 0.15rem 0;
+}
+
+.mi-cita-meta {
+  background: #f2f8ff;
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+
+.panel-message {
+  color: #416184;
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: #f4f9ff;
+  border: 1px dashed #c6def8;
+}
+
+.panel-message-error {
+  color: #8d2525;
+  background: #fff2f2;
+  border-color: #f2bcbc;
+}
+
+.panel-message-success {
+  color: #2f557e;
+  background: #f4f9ff;
+  border-color: #c6def8;
+}
+
+.panel-message-warning {
+  color: #7a4e00;
+  background: #fff8df;
+  border-color: #f0d69a;
+}
+
+.mi-cita-pay-btn {
+  margin-top: 0.55rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  background: #0f5da8;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mi-cita-pay-btn:hover {
+  background: #0a4b88;
+}
+
+.mi-cita-pay-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mi-cita-pay-note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #5a7290;
+}
+
+@media (max-width: 840px) {
+  .mi-cita-card {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-panel-wrapper {
+    padding: 1.1rem;
+  }
+}

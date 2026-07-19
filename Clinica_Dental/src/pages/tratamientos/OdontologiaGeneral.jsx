@@ -4,18 +4,19 @@ import { Link } from 'react-router-dom';
 const OdontologiaGeneral = () => {
   return (
     <div className="tratamiento-detail-page">
-      {/* Hero Section */}
-      <section className="tratamiento-hero">
-        <div className="tratamiento-hero-content">
-          <h1>Odontología General</h1>
-          <p className="tratamiento-subtitle">
-            Cuidado integral de tu salud dental con tratamientos preventivos y restauradores
-          </p>
+      <section className="page-header og-page-header">
+        <h1>Odontología General</h1>
+        <p>
+          Cuidado integral de tu salud dental con tratamientos preventivos y restauradores.
+        </p>
+        <div className="og-header-tags" aria-label="Puntos clave del tratamiento">
+          <span>Prevención continua</span>
+          <span>Diagnóstico digital</span>
+          <span>Atención sin dolor</span>
         </div>
       </section>
 
-      {/* Intro Section */}
-      <section className="intro-section">
+      <section className="intro-section og-intro-section">
         <div className="container">
           <h2>¿Qué es la Odontología General?</h2>
           <p>
@@ -33,23 +34,23 @@ const OdontologiaGeneral = () => {
       </section>
 
       {/* Beneficios */}
-      <section className="benefits-section">
+      <section className="benefits-section og-benefits-section">
         <div className="container">
           <h2>Beneficios de la Odontología Preventiva</h2>
           <div className="benefits-grid">
-            <div className="benefit-card">
+            <div className="benefit-item">
               <h3>Prevención de Enfermedades</h3>
               <p>Detectamos y prevenimos caries, enfermedad periodontal y otros problemas antes de que se agraven</p>
             </div>
-            <div className="benefit-card">
+            <div className="benefit-item">
               <h3>Ahorro Económico</h3>
               <p>Los tratamientos preventivos son más económicos que los procedimientos restauradores complejos</p>
             </div>
-            <div className="benefit-card">
+            <div className="benefit-item">
               <h3>Salud Integral</h3>
               <p>La salud bucal está directamente relacionada con tu salud general y bienestar</p>
             </div>
-            <div className="benefit-card">
+            <div className="benefit-item">
               <h3>Menos Tiempo en Consulta</h3>
               <p>Las revisiones periódicas evitan tratamientos largos y complicados en el futuro</p>
             </div>
@@ -130,63 +131,6 @@ const OdontologiaGeneral = () => {
                 <li><strong>Software de planificación:</strong> Visualización del resultado antes del tratamiento</li>
                 <li><strong>Expediente digital:</strong> Toda tu información médica disponible al instante</li>
               </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Proceso de atención */}
-      <section className="process-section">
-        <div className="container">
-          <h2>Tu Primera Visita Paso a Paso</h2>
-          <div className="process-grid">
-            <div className="process-step">
-              <div className="step-number">1</div>
-              <h3>Recepción y Registro</h3>
-              <p>
-                Te damos la bienvenida y registramos tu historial médico y dental completo.
-                Completarás un cuestionario de salud para que conozcamos tus necesidades.
-              </p>
-            </div>
-            <div className="process-step">
-              <div className="step-number">2</div>
-              <h3>Examen Clínico Completo</h3>
-              <p>
-                Realizamos una evaluación exhaustiva de dientes, encías, mordida y articulación.
-                Incluye revisión de tejidos blandos y detección de cáncer oral.
-              </p>
-            </div>
-            <div className="process-step">
-              <div className="step-number">3</div>
-              <h3>Diagnóstico Digital</h3>
-              <p>
-                Tomamos radiografías digitales, fotografías y escáner 3D si es necesario.
-                Toda la información se procesa en tiempo real.
-              </p>
-            </div>
-            <div className="process-step">
-              <div className="step-number">4</div>
-              <h3>Plan de Tratamiento Personalizado</h3>
-              <p>
-                Te explicamos el diagnóstico y todas las opciones de tratamiento disponibles,
-                con costos y plazos claros. Tú decides el mejor camino para ti.
-              </p>
-            </div>
-            <div className="process-step">
-              <div className="step-number">5</div>
-              <h3>Tratamiento Inmediato (si aplica)</h3>
-              <p>
-                En muchos casos podemos realizar limpieza dental o tratamientos simples en la
-                misma visita, optimizando tu tiempo.
-              </p>
-            </div>
-            <div className="process-step">
-              <div className="step-number">6</div>
-              <h3>Seguimiento Continuo</h3>
-              <p>
-                Programamos tus revisiones periódicas (cada 6 meses) y te enviamos recordatorios.
-                Mantenemos tu salud bucal óptima a largo plazo.
-              </p>
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ const Home = () => {
             Tratamientos avanzados de estética dental y especialistas con +20 años de experiencia
           </p>
           <Link to="/contacto" className="btn-primary">
-            PIDE CITA GRATIS
+            CONSULTAR CITA
           </Link>
           
           <div className="stats">

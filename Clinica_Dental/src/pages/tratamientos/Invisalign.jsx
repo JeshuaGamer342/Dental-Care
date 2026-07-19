@@ -91,8 +91,8 @@ const Invisalign = () => {
 
         <section className="cta-section">
           <h2>¿Listo para tu sonrisa perfecta?</h2>
-          <p>Agenda una consulta gratuita y descubre si Invisalign es para ti</p>
-          <Link to="/contacto" className="btn-cta">PIDE TU CITA GRATIS</Link>
+          <p>Agenda una consulta y descubre si Invisalign es para ti</p>
+          <Link to="/contacto" className="btn-cta">CONSULTAR CITA</Link>
         </section>
       </div>
     </div>
